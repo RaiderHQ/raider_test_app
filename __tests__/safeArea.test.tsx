@@ -125,3 +125,29 @@ test('the cart opened from the catalog is the one under the status bar', async (
   const carts = renderer.root.findAllByType(CartScreen);
   expect(carts.map(cart => cart.props.underStatusBar)).toEqual([true]);
 });
+
+test('the cart tab leaves the status bar to its navigation header', async () => {
+  await render(<AppNavigator />);
+  await ReactTestRenderer.act(async () => {
+    renderer.root
+      .findAll(n => n.props.testID === 'tab-cart' && n.props.onPress)[0]
+      .props.onPress({ defaultPrevented: false, preventDefault() {} });
+  });
+  const carts = renderer.root.findAllByType(CartScreen);
+  expect(carts).toHaveLength(1);
+  expect(carts[0].props.underStatusBar ?? false).toBe(false);
+});
+
+test.each([
+  ['above the home indicator', NOTCH, 34],
+  ['at its normal padding without insets', NO_INSETS, 20],
+])('the sort sheet ends %s', async (_name, insets, expected) => {
+  await render(<ProductCatalogScreen />, insets);
+  await ReactTestRenderer.act(async () => {
+    renderer.root
+      .findAll(n => n.props.testID === 'sort-button' && n.props.onPress)[0]
+      .props.onPress();
+  });
+  const sheet = byTestID('sort-modal');
+  expect(StyleSheet.flatten(sheet.props.style).paddingBottom).toBe(expected);
+});
