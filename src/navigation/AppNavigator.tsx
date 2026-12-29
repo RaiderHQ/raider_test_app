@@ -37,7 +37,9 @@ function CatalogStack() {
         component={ProductDetailScreen}
         options={{title: 'Product Details'}}
       />
-      <Stack.Screen name="Cart" component={CartScreen} options={{headerShown: false}} />
+      <Stack.Screen name="Cart" options={{headerShown: false}}>
+        {() => <CartScreen underStatusBar />}
+      </Stack.Screen>
       <Stack.Screen name="Login" component={LoginScreen} options={{title: 'Login'}} />
       <Stack.Screen
         name="CheckoutInfo"
