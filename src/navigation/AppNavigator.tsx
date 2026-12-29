@@ -37,7 +37,9 @@ function CatalogStack() {
         component={ProductDetailScreen}
         options={{title: 'Product Details'}}
       />
-      <Stack.Screen name="Cart" component={CartScreen} options={{headerShown: false}} />
+      <Stack.Screen name="Cart" options={{headerShown: false}}>
+        {() => <CartScreen underStatusBar />}
+      </Stack.Screen>
       <Stack.Screen name="Login" component={LoginScreen} options={{title: 'Login'}} />
       <Stack.Screen
         name="CheckoutInfo"
@@ -83,7 +85,7 @@ export default function AppNavigator() {
     <Tab.Navigator
       screenOptions={({route}) => ({
         headerShown: false,
-        tabBarTestID: `tab-${route.name.toLowerCase()}`,
+        tabBarButtonTestID: `tab-${route.name.toLowerCase()}`,
         tabBarIcon: ({focused}) => (
           <TabIcon label={route.name} focused={focused} />
         ),

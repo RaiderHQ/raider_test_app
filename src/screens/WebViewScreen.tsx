@@ -7,8 +7,10 @@ import {
   StyleSheet,
   Linking,
 } from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 export default function WebViewScreen() {
+  const insets = useSafeAreaInsets();
   const [url, setUrl] = useState('https://github.com/RubyRaider');
   const [visitedUrls, setVisitedUrls] = useState<string[]>([]);
 
@@ -22,7 +24,9 @@ export default function WebViewScreen() {
   };
 
   return (
-    <View testID="webview-screen" style={styles.container}>
+    <View
+      testID="webview-screen"
+      style={[styles.container, {paddingTop: 20 + insets.top}]}>
       <Text style={styles.title}>Web Browser</Text>
 
       <View style={styles.urlBar}>

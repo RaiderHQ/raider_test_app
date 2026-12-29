@@ -8,6 +8,7 @@ import {
   Alert,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useApp} from '../context/AppContext';
 
 interface MenuItem {
@@ -29,6 +30,7 @@ const menuItems: MenuItem[] = [
 export default function MenuScreen() {
   const navigation = useNavigation<any>();
   const {state, dispatch} = useApp();
+  const insets = useSafeAreaInsets();
 
   const handlePress = (item: MenuItem) => {
     if (item.action === 'reset') {
@@ -51,7 +53,7 @@ export default function MenuScreen() {
 
   return (
     <ScrollView testID="menu-screen" style={styles.container}>
-      <View style={styles.header}>
+      <View style={[styles.header, {paddingTop: 24 + insets.top}]}>
         <Text style={styles.headerTitle}>Menu</Text>
         {state.isLoggedIn && (
           <Text testID="logged-in-user" style={styles.userText}>

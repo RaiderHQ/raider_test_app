@@ -8,6 +8,7 @@ import {
   Modal,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {products, Product} from '../data/products';
 import {useApp} from '../context/AppContext';
 
@@ -16,6 +17,7 @@ type SortOption = 'name_asc' | 'name_desc' | 'price_asc' | 'price_desc';
 export default function ProductCatalogScreen() {
   const navigation = useNavigation<any>();
   const {state} = useApp();
+  const insets = useSafeAreaInsets();
   const [sortBy, setSortBy] = useState<SortOption>('name_asc');
   const [showSort, setShowSort] = useState(false);
 
@@ -59,7 +61,7 @@ export default function ProductCatalogScreen() {
 
   return (
     <View testID="product-catalog-screen" style={styles.container}>
-      <View style={styles.header}>
+      <View style={[styles.header, {paddingTop: 16 + insets.top}]}>
         <Text testID="catalog-title" style={styles.headerTitle}>
           Products
         </Text>
@@ -97,7 +99,12 @@ export default function ProductCatalogScreen() {
 
       <Modal visible={showSort} transparent animationType="slide">
         <View style={styles.modalOverlay}>
-          <View testID="sort-modal" style={styles.sortModal}>
+          <View
+            testID="sort-modal"
+            style={[
+              styles.sortModal,
+              {paddingBottom: Math.max(20, insets.bottom)},
+            ]}>
             <Text style={styles.sortModalTitle}>Sort by</Text>
             {([
               ['name_asc', 'Name (A-Z)'],

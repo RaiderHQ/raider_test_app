@@ -8,6 +8,7 @@ import {
   Dimensions,
   Alert,
 } from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 interface Point {
   x: number;
@@ -22,6 +23,7 @@ interface Stroke {
 const COLORS = ['#000000', '#E2231A', '#0000FF', '#008000', '#FF8C00'];
 
 export default function DrawingScreen() {
+  const insets = useSafeAreaInsets();
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const [currentColor, setCurrentColor] = useState('#000000');
   const currentStroke = useRef<Point[]>([]);
@@ -61,7 +63,9 @@ export default function DrawingScreen() {
   };
 
   return (
-    <View testID="drawing-screen" style={styles.container}>
+    <View
+      testID="drawing-screen"
+      style={[styles.container, {paddingTop: 20 + insets.top}]}>
       <Text style={styles.title}>Drawing Pad</Text>
 
       <View style={styles.colorRow}>

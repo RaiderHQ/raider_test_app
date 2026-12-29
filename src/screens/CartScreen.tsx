@@ -7,11 +7,20 @@ import {
   StyleSheet,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useApp, CartItem} from '../context/AppContext';
 
-export default function CartScreen() {
+interface Props {
+  // True when no navigation header is shown above the screen, so the screen's
+  // own header has to clear the status bar.
+  underStatusBar?: boolean;
+}
+
+export default function CartScreen({underStatusBar = false}: Props) {
   const navigation = useNavigation<any>();
   const {state, dispatch} = useApp();
+  const insets = useSafeAreaInsets();
+  const topInset = underStatusBar ? insets.top : 0;
 
   const total = state.cart.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
@@ -95,7 +104,7 @@ export default function CartScreen() {
 
   return (
     <View testID="cart-screen" style={styles.container}>
-      <View style={styles.header}>
+      <View style={[styles.header, {paddingTop: 16 + topInset}]}>
         <Text style={styles.headerTitle}>Cart</Text>
       </View>
 
