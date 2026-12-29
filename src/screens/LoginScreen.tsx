@@ -14,7 +14,7 @@ import {useApp} from '../context/AppContext';
 
 export default function LoginScreen() {
   const navigation = useNavigation<any>();
-  const {dispatch} = useApp();
+  const {state, dispatch} = useApp();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -53,7 +53,11 @@ export default function LoginScreen() {
     }
 
     dispatch({type: 'LOGIN', email});
-    navigation.navigate('CheckoutInfo');
+    if (state.cart.length === 0) {
+      navigation.popTo('Catalog');
+    } else {
+      navigation.navigate('CheckoutInfo');
+    }
   };
 
   return (

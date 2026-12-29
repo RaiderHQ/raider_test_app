@@ -10,20 +10,22 @@ import {
 import {useNavigation} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useApp} from '../context/AppContext';
+import {openShopScreen} from '../navigation/openShopScreen';
 
 interface MenuItem {
   testID: string;
   label: string;
   icon: string;
-  screen?: string;
+  tab?: 'WebView' | 'Drawing';
+  shopScreen?: 'Catalog' | 'About';
   action?: string;
 }
 
 const menuItems: MenuItem[] = [
-  {testID: 'menu-catalog', label: 'Catalog', icon: '🛍️', screen: 'Catalog'},
-  {testID: 'menu-webview', label: 'WebView', icon: '🌐', screen: 'WebView'},
-  {testID: 'menu-drawing', label: 'Drawing', icon: '🎨', screen: 'Drawing'},
-  {testID: 'menu-about', label: 'About', icon: 'ℹ️', screen: 'About'},
+  {testID: 'menu-catalog', label: 'Catalog', icon: '🛍️', shopScreen: 'Catalog'},
+  {testID: 'menu-webview', label: 'WebView', icon: '🌐', tab: 'WebView'},
+  {testID: 'menu-drawing', label: 'Drawing', icon: '🎨', tab: 'Drawing'},
+  {testID: 'menu-about', label: 'About', icon: 'ℹ️', shopScreen: 'About'},
   {testID: 'menu-reset', label: 'Reset App State', icon: '🔄', action: 'reset'},
 ];
 
@@ -46,8 +48,10 @@ export default function MenuScreen() {
           },
         },
       ]);
-    } else if (item.screen) {
-      navigation.navigate(item.screen);
+    } else if (item.shopScreen) {
+      openShopScreen(navigation, item.shopScreen);
+    } else if (item.tab) {
+      navigation.navigate(item.tab);
     }
   };
 
@@ -81,7 +85,7 @@ export default function MenuScreen() {
             dispatch({type: 'LOGOUT'});
             Alert.alert('Logged Out', 'You have been logged out.');
           } else {
-            navigation.navigate('Login');
+            openShopScreen(navigation, 'Login');
           }
         }}>
         <Text style={styles.menuIcon}>{state.isLoggedIn ? '🚪' : '🔑'}</Text>

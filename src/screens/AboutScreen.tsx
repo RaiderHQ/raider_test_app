@@ -46,7 +46,7 @@ export default function AboutScreen() {
         testID="github-link"
         style={styles.linkRow}
         onPress={() =>
-          Linking.openURL('https://github.com/RubyRaider/raider_test_app')
+          Linking.openURL('https://github.com/RaiderHQ/raider_test_app')
         }>
         <Text style={styles.linkText}>GitHub Repository</Text>
       </TouchableOpacity>
@@ -54,7 +54,7 @@ export default function AboutScreen() {
         testID="ruby-raider-link"
         style={styles.linkRow}
         onPress={() =>
-          Linking.openURL('https://github.com/RubyRaider/ruby_raider')
+          Linking.openURL('https://github.com/RaiderHQ/ruby_raider')
         }>
         <Text style={styles.linkText}>Ruby Raider</Text>
       </TouchableOpacity>

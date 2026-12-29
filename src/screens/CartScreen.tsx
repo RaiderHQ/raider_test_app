@@ -9,18 +9,28 @@ import {
 import {useNavigation} from '@react-navigation/native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useApp, CartItem} from '../context/AppContext';
+import {openShopScreen} from '../navigation/openShopScreen';
 
 interface Props {
-  // True when no navigation header is shown above the screen, so the screen's
-  // own header has to clear the status bar.
-  underStatusBar?: boolean;
+  // True when opened from the catalog, false in the Cart tab. In the Shop stack
+  // no navigation header is shown above the screen, so the screen's own header
+  // has to clear the status bar.
+  inShopStack?: boolean;
 }
 
-export default function CartScreen({underStatusBar = false}: Props) {
+export default function CartScreen({inShopStack = false}: Props) {
   const navigation = useNavigation<any>();
   const {state, dispatch} = useApp();
   const insets = useSafeAreaInsets();
-  const topInset = underStatusBar ? insets.top : 0;
+  const topInset = inShopStack ? insets.top : 0;
+
+  const goTo = (screen: 'Catalog' | 'Login' | 'CheckoutInfo') => {
+    if (inShopStack) {
+      navigation.navigate(screen);
+    } else {
+      openShopScreen(navigation, screen);
+    }
+  };
 
   const total = state.cart.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
@@ -95,7 +105,7 @@ export default function CartScreen({underStatusBar = false}: Props) {
         <TouchableOpacity
           testID="go-shopping-button"
           style={styles.shopButton}
-          onPress={() => navigation.navigate('Catalog')}>
+          onPress={() => goTo('Catalog')}>
           <Text style={styles.shopButtonText}>Go Shopping</Text>
         </TouchableOpacity>
       </View>
@@ -128,13 +138,7 @@ export default function CartScreen({underStatusBar = false}: Props) {
         <TouchableOpacity
           testID="proceed-to-checkout"
           style={styles.checkoutButton}
-          onPress={() => {
-            if (state.isLoggedIn) {
-              navigation.navigate('CheckoutInfo');
-            } else {
-              navigation.navigate('Login');
-            }
-          }}>
+          onPress={() => goTo(state.isLoggedIn ? 'CheckoutInfo' : 'Login')}>
           <Text style={styles.checkoutText}>Proceed to Checkout</Text>
         </TouchableOpacity>
       </View>
