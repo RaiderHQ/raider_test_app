@@ -65,7 +65,7 @@ function headerTitle(title: string) {
   )[0];
 }
 
-function CartWithItem(props: { underStatusBar?: boolean }) {
+function CartWithItem(props: { inShopStack?: boolean }) {
   const { dispatch } = useApp();
   React.useEffect(() => {
     dispatch({
@@ -106,7 +106,7 @@ describe.each([
   });
 
   test('cart header clears the status bar only without a navigation header', async () => {
-    await render(<CartWithItem underStatusBar />, insets);
+    await render(<CartWithItem inShopStack />, insets);
     expect(paddingTopAround(headerTitle('Cart'))).toBe(16 + insets.top);
     await ReactTestRenderer.act(async () => renderer.unmount());
 
@@ -123,7 +123,7 @@ test('the cart opened from the catalog is the one under the status bar', async (
       .props.onPress();
   });
   const carts = renderer.root.findAllByType(CartScreen);
-  expect(carts.map(cart => cart.props.underStatusBar)).toEqual([true]);
+  expect(carts.map(cart => cart.props.inShopStack)).toEqual([true]);
 });
 
 test('the cart tab leaves the status bar to its navigation header', async () => {
@@ -135,7 +135,7 @@ test('the cart tab leaves the status bar to its navigation header', async () => 
   });
   const carts = renderer.root.findAllByType(CartScreen);
   expect(carts).toHaveLength(1);
-  expect(carts[0].props.underStatusBar ?? false).toBe(false);
+  expect(carts[0].props.inShopStack ?? false).toBe(false);
 });
 
 test.each([
