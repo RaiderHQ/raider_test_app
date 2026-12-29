@@ -85,7 +85,7 @@ export default function AppNavigator() {
     <Tab.Navigator
       screenOptions={({route}) => ({
         headerShown: false,
-        tabBarTestID: `tab-${route.name.toLowerCase()}`,
+        tabBarButtonTestID: `tab-${route.name.toLowerCase()}`,
         tabBarIcon: ({focused}) => (
           <TabIcon label={route.name} focused={focused} />
         ),
