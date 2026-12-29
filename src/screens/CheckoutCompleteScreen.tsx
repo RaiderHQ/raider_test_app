@@ -5,6 +5,10 @@ import {useNavigation} from '@react-navigation/native';
 export default function CheckoutCompleteScreen() {
   const navigation = useNavigation<any>();
 
+  // Drops the finished checkout, so that the next order starts with empty forms.
+  const continueShopping = () =>
+    navigation.reset({index: 0, routes: [{name: 'Catalog'}]});
+
   return (
     <View testID="checkout-complete-screen" style={styles.container}>
       <Text testID="complete-icon" style={styles.icon}>
@@ -25,7 +29,7 @@ export default function CheckoutCompleteScreen() {
       <TouchableOpacity
         testID="continue-shopping-button"
         style={styles.button}
-        onPress={() => navigation.navigate('Catalog')}>
+        onPress={continueShopping}>
         <Text style={styles.buttonText}>Continue Shopping</Text>
       </TouchableOpacity>
     </View>

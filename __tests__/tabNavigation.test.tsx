@@ -5,6 +5,7 @@ import {
   ParamListBase,
   NavigationContainer,
 } from '@react-navigation/native';
+import { ScreenStackHeaderConfig } from 'react-native-screens';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import ReactTestRenderer, {
   ReactTestRenderer as Renderer,
@@ -159,4 +160,94 @@ describe('menu', () => {
       expect(currentScreen()).toBe('Catalog');
     }
   });
+});
+
+async function type(testID: string, text: string) {
+  const input = renderer.root.findAll(
+    node => node.props.testID === testID && node.props.onChangeText,
+  );
+  await ReactTestRenderer.act(async () => {
+    input[input.length - 1].props.onChangeText(text);
+  });
+}
+
+function valueOf(testID: string) {
+  const input = renderer.root.findAll(
+    node => node.props.testID === testID && node.props.onChangeText,
+  );
+  return input[input.length - 1].props.value;
+}
+
+async function placeOrder() {
+  for (const field of ['full-name', 'address1', 'city', 'state', 'zip']) {
+    await type(`${field}-input`, 'Old order');
+  }
+  await type('country-input', 'Old order');
+  await press('to-payment-button');
+  await type('card-holder-input', 'Test User');
+  await type('card-number-input', '4111111111111111');
+  await type('exp-date-input', '12/30');
+  await type('cvv-input', '123');
+  await press('review-order-button');
+  await press('place-order-button');
+  expect(currentScreen()).toBe('CheckoutComplete');
+}
+
+describe('login', () => {
+  test('with an empty cart returns to the catalog', async () => {
+    await press('tab-menu');
+    await press('menu-login');
+    await logIn();
+    expect(shopScreens()).toEqual(['Catalog']);
+  });
+
+  test('from the menu with items in the cart leads to shipping', async () => {
+    await addBackpackToCart();
+    await press('tab-menu');
+    await press('menu-login');
+    await logIn();
+    expect(currentScreen()).toBe('CheckoutInfo');
+  });
+});
+
+describe('after an order', () => {
+  test('Continue Shopping opens a catalog with nothing behind it', async () => {
+    await addBackpackToCart();
+    await press('cart-badge');
+    await press('proceed-to-checkout');
+    await logIn();
+    await placeOrder();
+    await press('continue-shopping-button');
+    expect(currentScreen()).toBe('Catalog');
+    expect(isRendered('product-catalog-screen')).toBe(true);
+    expect(shopScreens()).toEqual(['Catalog']);
+  });
+
+  test.each(['tab-cart', 'cart-badge'])(
+    'a second order through %s starts with an empty shipping form',
+    async cart => {
+      await addBackpackToCart();
+      await press(cart);
+      await press('proceed-to-checkout');
+      await logIn();
+      await placeOrder();
+      await press('continue-shopping-button');
+
+      await addBackpackToCart();
+      await press(cart);
+      await press('proceed-to-checkout');
+      expect(currentScreen()).toBe('CheckoutInfo');
+      expect(valueOf('full-name-input')).toBe('');
+    },
+  );
+});
+
+test('About shows its navigation header', async () => {
+  await press('tab-menu');
+  await press('menu-about');
+  const headers = renderer.root
+    .findAllByType(ScreenStackHeaderConfig)
+    .filter(header => header.props.title === 'About');
+  expect(headers).toHaveLength(1);
+  expect(headers[0].props.hidden).toBe(false);
 });
