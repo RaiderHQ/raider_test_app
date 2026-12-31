@@ -1,0 +1,15 @@
+# From the sorted catalog to a product and back
+appId: org.reactjs.native.example.RaiderTestApp
+---
+- launchApp:
+    clearState: true
+    permissions: {} # it asks for none, and setting them takes half a minute
+- tapOn: { id: sort-button }
+- tapOn: { id: sort-price_asc }
+- assertNotVisible: { id: sort-modal }
+- tapOn: { id: product-item-5 }
+- assertVisible: { id: product-name, text: Ruby Raider Onesie }
+- assertVisible: { id: product-price, text: '\$7\.99' }
+- scrollUntilVisible: { element: { id: back-to-catalog } }
+- tapOn: { id: back-to-catalog }
+- assertVisible: { id: catalog-title }

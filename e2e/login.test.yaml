@@ -1,0 +1,18 @@
+# A known customer logs in, and the menu shows who it is
+appId: org.reactjs.native.example.RaiderTestApp
+---
+- launchApp:
+    clearState: true
+    permissions: {} # it asks for none, and setting them takes half a minute
+- tapOn: { id: tab-menu }
+- tapOn: { id: menu-login }
+- tapOn: { id: username-input }
+- inputText: bob@example.com
+- tapOn: { id: password-input }
+- inputText: password123
+- tapOn: { id: login-button }
+- assertVisible: { id: catalog-title }
+- tapOn: { id: tab-menu }
+- assertVisible: { id: logged-in-user, text: bob@example.com }
+- tapOn: { id: menu-logout }
+- assertVisible: You have been logged out.

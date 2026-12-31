@@ -12,7 +12,8 @@
     "test": "jest",
     "test:unit": "jest __tests__/unit",
     "test:integration": "jest --testPathIgnorePatterns /node_modules/ __tests__/unit",
-    "coverage": "jest --coverage"
+    "coverage": "jest --coverage",
+    "test:e2e": "e2e/run.sh"
   },
   "dependencies": {
     "@react-native/new-app-screen": "0.84.1",

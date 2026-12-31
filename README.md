@@ -70,6 +70,10 @@ npm run typecheck
 npm run test:unit          # each screen alone
 npm run test:integration   # screens together, with navigation
 npm run coverage
+
+# The app itself, in the iPhone simulator that is on. Needs Xcode, Java 17 and Maestro
+e2e/build.sh               # once, and again after a change in ios/ or its packages
+npm run test:e2e           # or e2e/run.sh e2e/order.test.yaml
 ```
 
 ## Download Pre-built Apps
