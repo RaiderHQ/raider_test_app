@@ -1,0 +1,17 @@
+# Installed or built
+android/**/build
+ios/Pods
+ios/build
+vendor
+coverage
+
+# Xcode writes these
+ios/**/*.xcassets
+
+# Not formatted yet. Remove a file from this list when you format it
+README.md
+App.tsx
+src/context/AppContext.tsx
+src/data/products.ts
+src/navigation/AppNavigator.tsx
+src/screens/*.tsx

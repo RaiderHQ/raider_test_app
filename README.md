@@ -62,6 +62,16 @@ npx react-native run-ios
 npx react-native run-android
 ```
 
+## Check a Change
+
+```bash
+npm run lint
+npm run typecheck
+npm run test:unit          # each screen alone
+npm run test:integration   # screens together, with navigation
+npm run coverage
+```
+
 ## Download Pre-built Apps
 
 Pre-built APK (Android) and .app (iOS Simulator) are available from [GitHub Releases](https://github.com/RubyRaider/raider_test_app/releases).

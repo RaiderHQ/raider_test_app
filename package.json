@@ -6,9 +6,13 @@
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 2 && prettier --check .",
     "start": "react-native start",
-    "test": "jest"
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:unit": "jest __tests__/unit",
+    "test:integration": "jest --testPathIgnorePatterns /node_modules/ __tests__/unit",
+    "coverage": "jest --coverage"
   },
   "dependencies": {
     "@react-native/new-app-screen": "0.84.1",
