@@ -1,0 +1,21 @@
+# Quantities and the total in the cart
+appId: org.reactjs.native.example.RaiderTestApp
+---
+- launchApp:
+    clearState: true
+    permissions: {} # it asks for none, and setting them takes half a minute
+- tapOn: { id: product-item-1 }
+- scrollUntilVisible: { element: { id: back-to-catalog } }
+- tapOn: { id: plus-button }
+- assertVisible: { id: quantity-value, text: '2' }
+- tapOn: { id: add-to-cart-button }
+- assertVisible: Ruby Raider Backpack x2 added to cart
+- tapOn: OK
+- tapOn: { id: back-to-catalog }
+- tapOn: { id: tab-cart }
+- assertVisible: { id: total-price, text: '\$59\.98' }
+- tapOn: { id: cart-minus-1 }
+- assertVisible: { id: total-price, text: '\$29\.99' }
+- assertVisible: { id: items-count, text: 1 item }
+- tapOn: { id: remove-item-1 }
+- assertVisible: { id: no-items-title }

@@ -1,0 +1,66 @@
+# An order from the catalog to the confirmation
+appId: org.reactjs.native.example.RaiderTestApp
+---
+- launchApp:
+    clearState: true
+    permissions: {} # it asks for none, and setting them takes half a minute
+- tapOn: { id: product-item-1 }
+- scrollUntilVisible: { element: { id: back-to-catalog } }
+- tapOn: { id: plus-button }
+- assertVisible: { id: quantity-value, text: '2' }
+- tapOn: { id: add-to-cart-button }
+- assertVisible: Ruby Raider Backpack x2 added to cart
+- tapOn: OK
+- tapOn: { id: back-to-catalog }
+- tapOn: { id: tab-cart }
+- tapOn: { id: proceed-to-checkout }
+- scrollUntilVisible: { element: { id: test-user-1 } }
+- tapOn: { id: test-user-1 }
+- tapOn: { id: login-button }
+- scrollUntilVisible: { element: { id: full-name-input }, centerElement: true }
+- tapOn: { id: full-name-input }
+- inputText: 'Ada Lovelace'
+- pressKey: Enter
+- scrollUntilVisible: { element: { id: address1-input }, centerElement: true }
+- tapOn: { id: address1-input }
+- inputText: '1 Main St'
+- pressKey: Enter
+- scrollUntilVisible: { element: { id: city-input }, centerElement: true }
+- tapOn: { id: city-input }
+- inputText: 'London'
+- pressKey: Enter
+- scrollUntilVisible: { element: { id: state-input }, centerElement: true }
+- tapOn: { id: state-input }
+- inputText: 'LN'
+- pressKey: Enter
+- scrollUntilVisible: { element: { id: zip-input }, centerElement: true }
+- tapOn: { id: zip-input }
+- inputText: '12345'
+- pressKey: Enter
+- scrollUntilVisible: { element: { id: country-input }, centerElement: true }
+- tapOn: { id: country-input }
+- inputText: 'England'
+- pressKey: Enter
+- scrollUntilVisible: { element: { id: to-payment-button } }
+- tapOn: { id: to-payment-button }
+- tapOn: { id: card-holder-input }
+- inputText: Ada Lovelace
+- tapOn: { id: card-number-input }
+- inputText: '4111111111111111'
+- tapOn: { id: exp-date-input }
+- inputText: 12/30
+- tapOn: { id: cvv-input }
+- inputText: '123'
+- tapOn: Payment
+- scrollUntilVisible: { element: { id: review-order-button } }
+- tapOn: { id: review-order-button }
+- assertVisible: { id: shipping-name, text: Ada Lovelace }
+# All the way down: the tab bar can cover the button
+- scroll
+- scroll
+- assertVisible: { id: card-number-masked, text: '.* 1111' }
+- assertVisible: { id: grand-total, text: '\$59\.98' }
+- tapOn: { id: place-order-button }
+- assertVisible: { id: order-id, text: 'Order #RDR-\d{5}' }
+- tapOn: { id: continue-shopping-button }
+- assertVisible: { id: catalog-title }

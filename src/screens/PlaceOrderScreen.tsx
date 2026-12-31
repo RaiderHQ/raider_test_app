@@ -2,13 +2,12 @@ import React from 'react';
 import {
   View,
   Text,
-  FlatList,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
 } from 'react-native';
 import {useRoute, useNavigation} from '@react-navigation/native';
-import {useApp, CartItem} from '../context/AppContext';
+import {useApp} from '../context/AppContext';
 
 export default function PlaceOrderScreen() {
   const route = useRoute<any>();

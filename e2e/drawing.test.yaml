@@ -1,0 +1,18 @@
+# The drawing pad draws, saves and clears
+appId: org.reactjs.native.example.RaiderTestApp
+---
+- launchApp:
+    clearState: true
+    permissions: {} # it asks for none, and setting them takes half a minute
+- tapOn: { id: tab-drawing }
+- tapOn: { id: save-button }
+- assertVisible: Please draw something first.
+- tapOn: OK
+- swipe: { start: '30%,40%', end: '70%,60%' }
+- tapOn: { id: save-button }
+- assertVisible: Your drawing has been saved!
+- tapOn: OK
+- tapOn: { id: clear-button }
+- tapOn: { id: save-button }
+- assertVisible: Please draw something first.
+- tapOn: OK
