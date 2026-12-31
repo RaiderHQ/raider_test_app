@@ -96,5 +96,10 @@ describe('release', () => {
       }
     }
     expect(text('release.yml')).not.toContain('actions/cache');
+    // setup-node can turn caching on by itself, so say no
+    const release = text('release.yml');
+    expect(release.match(/package-manager-cache: false/g)).toHaveLength(
+      release.match(/uses: actions\/setup-node@/g)!.length,
+    );
   });
 });
