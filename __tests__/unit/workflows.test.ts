@@ -122,5 +122,11 @@ describe('release', () => {
       }
     }
     expect(text('release.yml')).not.toContain('actions/cache');
+    // setup-node v4 ignores this input (only v5 has it), but the factory's
+    // zizmor check reports cache-poisoning on a release without it
+    const release = text('release.yml');
+    expect(release.match(/package-manager-cache: false/g)).toHaveLength(
+      release.match(/uses: actions\/setup-node@/g)!.length,
+    );
   });
 });
