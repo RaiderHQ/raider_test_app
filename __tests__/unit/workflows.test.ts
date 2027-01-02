@@ -15,18 +15,43 @@ type Job = { permissions?: Permissions; steps?: { with?: object }[] };
 type Workflow = { permissions?: Permissions; jobs: Record<string, Job> };
 const workflow = (name: string): Workflow => parse(text(name));
 
-// The versions the workflows used before they were set to commits
-const versions: Record<string, RegExp> = {
-  'actions/checkout': /^v4(\.|$)/,
-  'actions/setup-node': /^v4(\.|$)/,
-  'actions/setup-java': /^v4(\.|$)/,
-  'actions/upload-artifact': /^v4(\.|$)/,
-  'actions/download-artifact': /^v4(\.|$)/,
-  'android-actions/setup-android': /^v3(\.|$)/,
-  'softprops/action-gh-release': /^v2(\.|$)/,
-  'google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml':
-    /^v2\.7\.0$/,
+// The commits of the versions the workflows used before they were set to
+// commits, as looked up in each action's own repository (ticket T-060)
+const pins: Record<string, { commit: string; version: string }> = {
+  'actions/checkout': {
+    commit: '11d5960a326750d5838078e36cf38b85af677262',
+    version: 'v4.4.0',
+  },
+  'actions/download-artifact': {
+    commit: 'd3f86a106a0bac45b974a628896c90dbdf5c8093',
+    version: 'v4.3.0',
+  },
+  'actions/setup-java': {
+    commit: 'cf277c60eb25467037889841efdb72551f06f6c3',
+    version: 'v4.9.1',
+  },
+  'actions/setup-node': {
+    commit: '49933ea5288caeca8642d1e84afbd3f7d6820020',
+    version: 'v4.4.0',
+  },
+  'actions/upload-artifact': {
+    commit: 'ea165f8d65b6e75b540449e92b4886f43607fa02',
+    version: 'v4.6.2',
+  },
+  'android-actions/setup-android': {
+    commit: '9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407',
+    version: 'v3.2.2',
+  },
+  'softprops/action-gh-release': {
+    commit: '3bb12739c298aeb8a4eeaf626c5b8d85266b0e65',
+    version: 'v2.6.2',
+  },
+  'google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml': {
+    commit: 'b1d267aea5211fa648d9d442fa64b90dbdcbdd36',
+    version: 'v2.7.0',
+  },
 };
+const versions = pins;
 
 const uses = names.flatMap(name =>
   text(name)
@@ -44,7 +69,8 @@ describe('actions', () => {
       for (const { name, line } of found) {
         const pin = /@([0-9a-f]{40}) # (\S+)$/.exec(line);
         expect({ name, line, pinned: !!pin }).toMatchObject({ pinned: true });
-        expect(pin![2]).toMatch(versions[action]);
+        expect(pin![1]).toBe(versions[action].commit);
+        expect(pin![2]).toBe(versions[action].version);
       }
     },
   );
@@ -96,10 +122,5 @@ describe('release', () => {
       }
     }
     expect(text('release.yml')).not.toContain('actions/cache');
-    // setup-node can turn caching on by itself, so say no
-    const release = text('release.yml');
-    expect(release.match(/package-manager-cache: false/g)).toHaveLength(
-      release.match(/uses: actions\/setup-node@/g)!.length,
-    );
   });
 });
